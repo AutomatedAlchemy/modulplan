@@ -1,0 +1,2 @@
+# Only for --install and --remove (the installer protocol). The tool itself needs no packages.
+cli-tools-kit>=1.0,<2
