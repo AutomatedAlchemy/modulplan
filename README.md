@@ -18,6 +18,8 @@ python3 modulplan.py set plan.md "Statistik I" --status ok --grade 1,7
 python3 modulplan.py render plan.md --png            # writes plan.svg and plan.png
 ```
 
+The SVG fits the browser window unless you pass `--width`. The PNG is 2400 pixels wide by default.
+
 `--png` needs Chrome or Chromium. Without one you still get the SVG, and the command says so. If the
 browser is somewhere unusual, set `MODULPLAN_CHROME` to its path.
 

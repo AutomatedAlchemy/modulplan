@@ -36,7 +36,9 @@ def test_example_is_well_formed_and_has_every_module():
     plan = fmt.parse(read_example())
     out = svg.render(plan)
     root = ET.fromstring(out)
-    assert root.get("width") == "2400" and root.get("height") == "2000"
+    assert root.get("width") is None and root.get("viewBox")
+    sized = ET.fromstring(svg.render(plan, 2400))
+    assert sized.get("width") == "2400" and sized.get("height") == "2000"
     names = {g.get("data-name") for g in root.iter(NS + "g") if g.get("class") == "box"}
     for section in plan.sections:
         assert {m.name for m in section.modules} <= names

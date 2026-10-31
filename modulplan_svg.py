@@ -446,7 +446,7 @@ def _legend_rows(plan: Plan) -> List[List[Tuple[float, object, str]]]:
     return [row for row in (first, second) if row]
 
 
-def render(plan: Plan, width: int = 2400) -> str:
+def render(plan: Plan, width: Optional[int] = None) -> str:
     """The SVG for a plan that has no blocking problems."""
     note_px = em(13)
     note_h = len(plan.footnotes) * note_px * 1.3
@@ -502,7 +502,8 @@ def render(plan: Plan, width: int = 2400) -> str:
         body.append(_text(FRAME_W / 2, y, footnote, note_px * note_scale, MUTED))
         y += note_px * 1.3
 
-    height = round(width * ASPECT)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+    # Without a fixed size a browser fits the picture to its window.
+    size = f'width="{width}" height="{round(width * ASPECT)}" ' if width else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" {size}'
             f'viewBox="0 0 {FRAME_W} {FRAME_H}" font-family="{FONT}">'
             f"<title>{escape(plan.title)}</title>{''.join(body)}</svg>\n")

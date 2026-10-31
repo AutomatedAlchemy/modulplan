@@ -317,6 +317,9 @@ def find_chrome() -> str:
     return next((path for path in CHROME_PATHS if os.path.isfile(path)), "")
 
 
+DEFAULT_PNG_WIDTH = 2400
+
+
 def png_size(path: str) -> tuple:
     with open(path, "rb") as f:
         head = f.read(24)
@@ -364,12 +367,12 @@ def cmd_render(args: argparse.Namespace) -> int:
         raise ToolError(f"{len(blocking)} problem(s), nothing drawn")
     _print_problems(args.file, plan.problems, "warning: ")
     out = args.output or os.path.splitext(args.file)[0] + ".svg"
-    text = svg.render(plan, args.width)
-    _write(out, text)
+    _write(out, svg.render(plan, args.width))
     print(out)
     if args.png:
         png = os.path.splitext(out)[0] + ".png"
-        svg_to_png(text, png, args.width, round(args.width * svg.ASPECT))
+        width = args.width or DEFAULT_PNG_WIDTH
+        svg_to_png(svg.render(plan, width), png, width, round(width * svg.ASPECT))
         print(png)
     return 0
 
@@ -469,7 +472,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("file")
     s.add_argument("-o", "--output", help="SVG path; default is the plan's name with .svg")
     s.add_argument("--png", action="store_true", help="also write a PNG with headless Chrome or Chromium")
-    s.add_argument("--width", type=int, default=2400, help="output width in pixels (default 2400)")
+    s.add_argument("--width", type=int, help=f"width in pixels; PNG default {DEFAULT_PNG_WIDTH}, without it the SVG fits the window")
     s.set_defaults(func=cmd_render)
     return p
 
