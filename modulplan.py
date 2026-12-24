@@ -26,7 +26,7 @@ CODEX_SKILL_FILE = os.path.join(HOME, ".agents", "skills", SKILL_NAME, "SKILL.md
 
 SKILL_MD_CONTENT = '''---
 name: modulplan
-description: Keep a study plan in a Markdown file and draw it as a semester-column graphic (SVG or PNG), with grades, moves and ECTS sums. Use for "render my module plan", "trag die Note ein", "Modul verschieben", "wie viele ECTS habe ich". NOT for fetching grades from a university system.
+description: Keep a study plan in a Markdown file and draw it as a semester-column graphic (SVG or PNG) with the modulplan CLI. Records grades, moves and adds modules, sums ECTS per semester, checks that the plan adds up. Works for any degree. Use when the user wants a module plan, Studienplan or ECTS overview drawn or updated, or says "trag die Note ein", "Note eintragen", "Modul verschieben", "wie viele ECTS habe ich", "render my module plan". NOT for fetching grades from a university system.
 ---
 
 # modulplan
